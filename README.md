@@ -1,4 +1,4 @@
-# Ultra Pro Packers and Movers — Website (`https://ultrapropackers.in`)
+# Ultra Pro Packers and Movers - Website (`https://ultrapropackers.in`)
 
 Static website, instant Chennai Moving Cost Calculator, structured schema (`@graph`), and automated build/verification suite for Ultra Pro Packers and Movers (Okkiyam Thoraipakkam, Chennai).
 

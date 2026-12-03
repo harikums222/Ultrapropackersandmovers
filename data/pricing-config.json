@@ -1,0 +1,500 @@
+{
+  "meta": {
+    "version": "1.1.0",
+    "last_updated": "2026-12-03",
+    "currency": "INR",
+    "whatsapp_number": "916382837690",
+    "phone_display": "+91 63828 37690",
+    "changelog_note": "v1.1.0: Fixed 1rk 51_100 min to match 1bhk (13000), updated Standard Bike label to 126cc-250cc, updated lift access rule to lift_extra_per_floor (500 per floor above 4, capped at 2000)."
+  },
+  "adjustments": {
+    "house_adjustment_pct": 0,
+    "bike_adjustment_pct": 0,
+    "house_round_step": 500,
+    "bike_round_step": 100,
+    "min_display_spread": 500,
+    "few_items_shared_multiplier": 0.5
+  },
+  "house": {
+    "loads": [
+      {
+        "id": "few_items",
+        "label": "Few Items Only",
+        "hint": "Selected furniture, appliances or a few cartons. Ideal for partial household shifting."
+      },
+      {
+        "id": "1rk",
+        "label": "1 RK / Studio",
+        "hint": "Small household - bed, mattress, fridge, TV, etc and 5–8 carton box (2-3 Crew team)"
+      },
+      {
+        "id": "1bhk",
+        "label": "1 BHK",
+        "hint": "Up to ~12 cartons box of things + 5 Jute bags, 1 bedroom + hall + kitchen (3–4 crew team)"
+      },
+      {
+        "id": "2bhk",
+        "label": "2 BHK",
+        "hint": "Up to ~20 cartons box of things + 10 jute bags, 2 bedrooms + appliances (4–5 crew team)"
+      },
+      {
+        "id": "3bhk",
+        "label": "3 BHK",
+        "hint": "Up to ~30 cartons box of things + 15 jute bags, full family home (4–6 crew team)"
+      },
+      {
+        "id": "4bhk",
+        "label": "4 BHK / Villa",
+        "hint": "Up to ~50 cartons box of things + 25 jute bags, large home/villa (5–7 crew team)"
+      }
+    ],
+    "distances": [
+      {
+        "id": "0_10",
+        "label": "0–10 km (Local shifting)"
+      },
+      {
+        "id": "11_25",
+        "label": "11–25 km (Within city)"
+      },
+      {
+        "id": "26_50",
+        "label": "26–50 km (Within / Near City)"
+      },
+      {
+        "id": "51_100",
+        "label": "51–100 km (Intercity)"
+      },
+      {
+        "id": "101_250",
+        "label": "101–250 km (Intercity)"
+      },
+      {
+        "id": "251_500",
+        "label": "251–500 km (Intercity)"
+      },
+      {
+        "id": "501_1000",
+        "label": "501–1000 km (Intercity / Inter State)"
+      },
+      {
+        "id": "1001_1500",
+        "label": "1001–1500 km (Interstate/ Pan India)"
+      },
+      {
+        "id": "1501_2000",
+        "label": "1501–2000+ km (Pan India)"
+      }
+    ],
+    "densities": [
+      {
+        "id": "light",
+        "label": "Light",
+        "hint": "Minimal furniture, bachelor or compact home"
+      },
+      {
+        "id": "standard",
+        "label": "Standard",
+        "hint": "Typical family household items (Default)"
+      },
+      {
+        "id": "heavy",
+        "label": "Heavy",
+        "hint": "Full rooms, bulky furniture & extra cartons boxes of things"
+      }
+    ],
+    "rates": {
+      "few_items": {
+        "0_10": {
+          "min": 3500,
+          "quote": 4000,
+          "max": 5500
+        },
+        "11_25": {
+          "min": 6000,
+          "quote": 7000,
+          "max": 8500
+        },
+        "26_50": {
+          "min": 8000,
+          "quote": 9500,
+          "max": 11000
+        },
+        "51_100": {
+          "min": 10500,
+          "quote": 12000,
+          "max": 15000
+        },
+        "101_250": {
+          "min": 15000,
+          "quote": 18000,
+          "max": 20000
+        },
+        "251_500": {
+          "min": 20000,
+          "quote": 22000,
+          "max": 25000
+        },
+        "501_1000": {
+          "min": 32000,
+          "quote": 35000,
+          "max": 40000
+        },
+        "1001_1500": {
+          "min": 42000,
+          "quote": 45000,
+          "max": 55000
+        },
+        "1501_2000": {
+          "min": 51000,
+          "quote": 55000,
+          "max": 65000
+        }
+      },
+      "1rk": {
+        "0_10": {
+          "min": 6000,
+          "quote": 6500,
+          "max": 8000
+        },
+        "11_25": {
+          "min": 7500,
+          "quote": 8000,
+          "max": 9500
+        },
+        "26_50": {
+          "min": 9500,
+          "quote": 10000,
+          "max": 12000
+        },
+        "51_100": {
+          "min": 13000,
+          "quote": 15000,
+          "max": 17000
+        },
+        "101_250": {
+          "min": 16500,
+          "quote": 18000,
+          "max": 21000
+        },
+        "251_500": {
+          "min": 22000,
+          "quote": 24000,
+          "max": 26000
+        },
+        "501_1000": {
+          "min": 33000,
+          "quote": 35000,
+          "max": 40000
+        },
+        "1001_1500": {
+          "min": 48000,
+          "quote": 50000,
+          "max": 60000
+        },
+        "1501_2000": {
+          "min": 65000,
+          "quote": 70000,
+          "max": 78000
+        }
+      },
+      "1bhk": {
+        "0_10": {
+          "min": 7000,
+          "quote": 8000,
+          "max": 10000
+        },
+        "11_25": {
+          "min": 8500,
+          "quote": 10000,
+          "max": 12000
+        },
+        "26_50": {
+          "min": 10500,
+          "quote": 12000,
+          "max": 14000
+        },
+        "51_100": {
+          "min": 13000,
+          "quote": 15000,
+          "max": 17000
+        },
+        "101_250": {
+          "min": 19000,
+          "quote": 21000,
+          "max": 25000
+        },
+        "251_500": {
+          "min": 22000,
+          "quote": 25000,
+          "max": 28000
+        },
+        "501_1000": {
+          "min": 37000,
+          "quote": 40000,
+          "max": 45000
+        },
+        "1001_1500": {
+          "min": 55000,
+          "quote": 60000,
+          "max": 70000
+        },
+        "1501_2000": {
+          "min": 70000,
+          "quote": 75000,
+          "max": 85000
+        }
+      },
+      "2bhk": {
+        "0_10": {
+          "min": 13500,
+          "quote": 15000,
+          "max": 18000
+        },
+        "11_25": {
+          "min": 16000,
+          "quote": 18000,
+          "max": 20000
+        },
+        "26_50": {
+          "min": 20000,
+          "quote": 22000,
+          "max": 25000
+        },
+        "51_100": {
+          "min": 25000,
+          "quote": 27000,
+          "max": 30000
+        },
+        "101_250": {
+          "min": 33000,
+          "quote": 35000,
+          "max": 40000
+        },
+        "251_500": {
+          "min": 38000,
+          "quote": 41000,
+          "max": 45000
+        },
+        "501_1000": {
+          "min": 55000,
+          "quote": 60000,
+          "max": 70000
+        },
+        "1001_1500": {
+          "min": 80000,
+          "quote": 85000,
+          "max": 95000
+        },
+        "1501_2000": {
+          "min": 93000,
+          "quote": 100000,
+          "max": 115000
+        }
+      },
+      "3bhk": {
+        "0_10": {
+          "min": 15500,
+          "quote": 17000,
+          "max": 20000
+        },
+        "11_25": {
+          "min": 18500,
+          "quote": 20000,
+          "max": 24000
+        },
+        "26_50": {
+          "min": 23000,
+          "quote": 25000,
+          "max": 29000
+        },
+        "51_100": {
+          "min": 32000,
+          "quote": 35000,
+          "max": 40000
+        },
+        "101_250": {
+          "min": 39000,
+          "quote": 42000,
+          "max": 45000
+        },
+        "251_500": {
+          "min": 45000,
+          "quote": 48000,
+          "max": 55000
+        },
+        "501_1000": {
+          "min": 57000,
+          "quote": 65000,
+          "max": 75000
+        },
+        "1001_1500": {
+          "min": 85000,
+          "quote": 90000,
+          "max": 100000
+        },
+        "1501_2000": {
+          "min": 110000,
+          "quote": 120000,
+          "max": 135000
+        }
+      },
+      "4bhk": {
+        "0_10": {
+          "min": 18000,
+          "quote": 20000,
+          "max": 25000
+        },
+        "11_25": {
+          "min": 22000,
+          "quote": 25000,
+          "max": 30000
+        },
+        "26_50": {
+          "min": 31000,
+          "quote": 35000,
+          "max": 40000
+        },
+        "51_100": {
+          "min": 42000,
+          "quote": 45000,
+          "max": 50000
+        },
+        "101_250": {
+          "min": 52000,
+          "quote": 55000,
+          "max": 60000
+        },
+        "251_500": {
+          "min": 61000,
+          "quote": 65000,
+          "max": 75000
+        },
+        "501_1000": {
+          "min": 80000,
+          "quote": 85000,
+          "max": 100000
+        },
+        "1001_1500": {
+          "min": 92000,
+          "quote": 100000,
+          "max": 120000
+        },
+        "1501_2000": {
+          "min": 115000,
+          "quote": 125000,
+          "max": 140000
+        }
+      }
+    },
+    "access_rules": {
+      "no_lift_per_floor_standard": 500,
+      "no_lift_standard_loads": [
+        "few_items",
+        "1rk",
+        "1bhk",
+        "2bhk"
+      ],
+      "no_lift_extra_crew_threshold_floors": 5,
+      "no_lift_extra_crew_fee": 1500,
+      "no_lift_per_floor_large": 1000,
+      "no_lift_large_loads": [
+        "3bhk",
+        "4bhk"
+      ],
+      "lift_free_combined_floors": 4,
+      "lift_extra_per_floor": 500,
+      "lift_max_fee": 2000,
+      "big_furniture_fee": 2000
+    }
+  },
+  "bike": {
+    "classes": [
+      {
+        "id": "scooty",
+        "label": "Scooty / Gearless (Up to 125cc)"
+      },
+      {
+        "id": "bike_150_250",
+        "label": "Standard Bike (126cc – 250cc)"
+      },
+      {
+        "id": "heavy_bike_350",
+        "note": "Covers 251cc and above (heavy bikes, Royal Enfield & cruisers). Internal ID kept for compatibility.",
+        "label": "Heavy Bike (251cc+ / Royal Enfield / Cruiser)"
+      }
+    ],
+    "distances": [
+      {
+        "id": "0_400",
+        "label": "Up to 400 km (Bangalore / Trichy / Tirupati)",
+        "availability_note": false
+      },
+      {
+        "id": "401_600",
+        "label": "401 – 600 km (Madurai / Coimbatore)",
+        "availability_note": false
+      },
+      {
+        "id": "601_1000",
+        "label": "601 – 1000 km (Hyderabad / Kochi)",
+        "availability_note": true
+      },
+      {
+        "id": "1001_2000",
+        "label": "1001 – 2000 km (Mumbai / Pune / Delhi / Kolkata)",
+        "availability_note": true
+      }
+    ],
+    "rates": {
+      "scooty": {
+        "0_400": 4000,
+        "401_600": 5500,
+        "601_1000": 7000,
+        "1001_2000": 12000
+      },
+      "bike_150_250": {
+        "0_400": 5000,
+        "401_600": 6500,
+        "601_1000": 8000,
+        "1001_2000": 15000
+      },
+      "heavy_bike_350": {
+        "0_400": 6500,
+        "401_600": 8000,
+        "601_1000": 9500,
+        "1001_2000": 17000
+      }
+    }
+  },
+  "addons": {
+    "ac_dismantle_only": {
+      "label": "AC Dismantle Only",
+      "max_qty": 15,
+      "tiers": [
+        0,
+        900,
+        1600,
+        2300
+      ],
+      "extra_unit_from_4th": 500
+    },
+    "ac_dismantle_fit": {
+      "label": "AC Dismantle + Re-Fitting",
+      "max_qty": 15,
+      "single_unit": 2200,
+      "multi_unit_each": 1900
+    },
+    "geyser_refit": {
+      "label": "Geyser Re-Fitting (Available with AC Fitting)",
+      "max_qty": 4,
+      "unit_price": 300,
+      "requires_ac_fit": true
+    }
+  },
+  "constraints": {
+    "max_floor": 20,
+    "whatsapp_cooldown_ms": 2000,
+    "ga4_debounce_ms": 1500
+  }
+}

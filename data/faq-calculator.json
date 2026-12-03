@@ -1,0 +1,67 @@
+[
+  {
+    "id": "calc-faq-1",
+    "q": "How much does house shifting cost in Chennai?",
+    "a": "Typical regular-home local shifting (0–10 km) in Chennai costs {{std:1rk:0_10}} for 1 RK, {{std:1bhk:0_10}} for 1 BHK, {{std:2bhk:0_10}} for 2 BHK, {{std:3bhk:0_10}} for 3 BHK, and {{std:4bhk:0_10}} for 4 BHK/Villa, excluding optional AC/geyser add-ons and extra staircase or lift handling. Cross-city moves within Chennai (11–25 km) cost slightly more due to transit time and fuel."
+  },
+  {
+    "id": "calc-faq-2",
+    "q": "How much does 1 BHK shifting cost in Chennai?",
+    "a": "For a regular 1 BHK apartment on the ground floor, local shifting within 0–10 km is typically {{std:1bhk:0_10}}, and 11–25 km across Chennai is typically {{std:1bhk:11_25}}. Compact bachelor loads start at {{light:1bhk:0_10}} locally, while fully furnished 1 BHKs range from {{heavy:1bhk:0_10}}. Moving a 1 BHK from Chennai to Bangalore (251–500 km) typically costs {{std:1bhk:251_500}}."
+  },
+  {
+    "id": "calc-faq-3",
+    "q": "How much does 2 BHK shifting cost in Chennai?",
+    "a": "Regular 2 BHK shifting in Chennai typically costs {{std:2bhk:0_10}} for 0–10 km local moves and {{std:2bhk:11_25}} for 11–25 km cross-city moves (ground-to-ground). Full ranges across compact and fully furnished homes span {{full:2bhk:0_10}} (0–10 km) and {{full:2bhk:11_25}} (11–25 km). Intercity shifting to Bangalore (251–500 km) typically costs {{std:2bhk:251_500}}."
+  },
+  {
+    "id": "calc-faq-4",
+    "q": "How much does 3 BHK shifting cost in Chennai?",
+    "a": "Regular 3 BHK shifting within Chennai typically costs {{std:3bhk:0_10}} for 0–10 km and {{std:3bhk:11_25}} for 11–25 km. Depending on home inventory, full 3 BHK local ranges cover {{full:3bhk:0_10}} (0–10 km), excluding floor access and optional add-ons."
+  },
+  {
+    "id": "calc-faq-5",
+    "q": "Is the calculator estimate my final price?",
+    "a": "The calculator shows the range our quotes normally fall in. About 9 in 10 recent Ultra Pro quotes fell inside the range shown. After a quick video call or on-site survey we give a written quote, and once you confirm the booking we do not change it. If your home has a lot of extra items or access problems (for example a long walk to the truck, or a working lift that cannot take most items), the survey may price 5–10% higher, and we tell you before you confirm."
+  },
+  {
+    "id": "calc-faq-6",
+    "q": "Do I need to enter my phone number to see the estimate?",
+    "a": "No. You get the full price breakdown and range on screen immediately without entering a phone number or signing up. You only share your contact details if you choose to call, WhatsApp, or submit the quote form during our call hours ({{facts.hours_display}})."
+  },
+  {
+    "id": "calc-faq-7",
+    "q": "What is included in the base quote?",
+    "a": "Every base house shifting quote includes a dedicated commercial vehicle, trained in-house crew, {{facts.packing_house}}, loading, transit, unloading, geyser and Aquaguard dismantling, basic wooden cot/bed dismantling and reassembly, ceiling fans and tube lights, plus 1 bike or scooty carried within your home load. AC dismantling/re-fitting and geyser re-fitting are optional add-ons."
+  },
+  {
+    "id": "calc-faq-8",
+    "q": "How are floor and lift conditions handled in the quote?",
+    "a": "Pickup and drop floor levels and service-lift availability affect crew carrying effort. Select your exact floors and lift availability in the calculator above to see the adjusted estimate, and our team confirms building access details during the quick video or on-site survey."
+  },
+  {
+    "id": "calc-faq-9",
+    "q": "How much does AC dismantling and re-fitting cost?",
+    "a": "AC dismantle only costs {{ac_dis:1}} for 1 unit, {{ac_dis:2}} for 2 units, {{ac_dis:3}} for 3 units, and +{{ac_dis:extra}} per additional unit from the 4th AC. Combined AC dismantle + re-fitting costs {{ac_fit:1}} for 1 unit or {{ac_fit:2_each}} per unit when booking 2 or more units. Geyser re-fitting is {{geyser}} per unit and is available only together with AC dismantle + re-fitting."
+  },
+  {
+    "id": "calc-faq-10",
+    "q": "How much does bike transport from Chennai to Bangalore cost?",
+    "a": "Shared-load two-wheeler transport from Chennai up to 400 km (including Bangalore, Trichy, and Tirupati) is estimated at {{bike:scooty:0_400}} for a Scooty / Gearless (Up to 125cc), {{bike:bike_150_250:0_400}} for a Standard Bike (126cc – 250cc), and {{bike:heavy_bike_350:0_400}} for a Heavy Bike (251cc+ / Royal Enfield / Cruiser). Every bike receives {{facts.packing_bike}}. Dedicated bike vehicles are quoted manually."
+  },
+  {
+    "id": "calc-faq-11",
+    "q": "What can make my quote higher than the range?",
+    "a": "Your written quote may be higher than the calculator range if your home has unusually dense inventory beyond regular household items, specialty furniture (3+ door modular wardrobes, hydraulic beds, or Damro cots at {{access.big_furniture}} per item), staircase carrying without a lift, optional AC/geyser services, or narrow street access (>50m carry) confirmed during the survey."
+  },
+  {
+    "id": "calc-faq-12",
+    "q": "Is my furniture insured during the move?",
+    "a": "Ultra Pro provides basic assurance and covers small handling damages as part of our standard service. Optional comprehensive transit insurance arranged upon request is available as an add-on for intercity and high-value moves."
+  },
+  {
+    "id": "calc-faq-13",
+    "q": "How recent are these rates and how often do they change?",
+    "a": "These rates were updated on {{meta.last_updated_long}} (config v{{meta.version}}) from {{facts.quotes_count}}+ actual Ultra Pro quotes issued in the last 6 months. Rates are reviewed roughly every 6 months to match current vehicle, fuel, and highway toll costs."
+  }
+]

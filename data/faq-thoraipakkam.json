@@ -1,0 +1,37 @@
+[
+  {
+    "id": "best-movers",
+    "q": "Who are Ultra Pro Packers and Movers in Thoraipakkam?",
+    "a": "Ultra Pro Packers and Movers is a Google-verified ({{facts.rating}}★ across {{facts.reviews}} reviews), MSME-registered ({{facts.msme}}), and {{facts.member_of}}-member mover headquartered directly on VGP Avenue, Okkiyam Thoraipakkam (600096). We deploy our own in-house trained crews and issue written locked-in quotations."
+  },
+  {
+    "id": "pricing-structure",
+    "q": "How much do packers and movers charge in Thoraipakkam?",
+    "a": "Local shifting within Thoraipakkam (0–10 km) typically costs {{std:few_items:0_10}} for Few Items Only (full range {{full:few_items:0_10}}), {{std:1rk:0_10}} for 1 RK ({{full:1rk:0_10}}), {{std:1bhk:0_10}} for 1 BHK ({{full:1bhk:0_10}}), {{std:2bhk:0_10}} for 2 BHK ({{full:2bhk:0_10}}), {{std:3bhk:0_10}} for 3 BHK ({{full:3bhk:0_10}}), and {{std:4bhk:0_10}} for 4 BHK ({{full:4bhk:0_10}}). Base charges include {{facts.packing_house}}, loading, transit, unloading, and standard fittings. Use our Moving Cost Calculator for an instant floor-adjusted estimate."
+  },
+  {
+    "id": "price-guarantee",
+    "q": "Will my moving cost be different from the quotation on moving day?",
+    "a": "No. Under our \"The Price We Quote Is The Price You Pay\" guarantee, your written quote remains final for the agreed inventory and scope of work. We do not demand unexpected cash tips, fuel surcharges, or hidden box fees on moving day."
+  },
+  {
+    "id": "fleet-model",
+    "q": "Do you use your own vehicles or rented trucks?",
+    "a": "Ultra Pro follows an efficient logistics coordination model using verified, dedicated closed-container and open-bed commercial vehicles matched to your move volume. Most importantly, 100% of our packing, loading, handling, and supervision is conducted by our own permanent, in-house crew—never outsourced."
+  },
+  {
+    "id": "high-rise-lift",
+    "q": "Can you handle shifting in high-rise apartments along the OMR corridor?",
+    "a": "Yes. Our crew is experienced in handling gated community regulations, service lift booking slots, long-carry distances, and staircase maneuvers across residential communities like AKDR Golf Village, Jain Tolichowki, and apartments on Rajiv Gandhi Salai."
+  },
+  {
+    "id": "ac-geyser-addons",
+    "q": "Do you dismantle and reinstall ACs and Geysers?",
+    "a": "Yes. AC dismantle is {{ac_dis:1}}–{{ac_dis:3}} (1–3 units, +{{ac_dis:extra}} per extra unit), AC dismantle + re-fit is {{ac_fit:1}} for 1 unit or {{ac_fit:2_each}} per unit for 2+ units, and geyser re-fit is {{geyser}} per unit (paired with AC re-fit). Ceiling fans, tube lights, and geyser dismantling are handled free in our base quote."
+  },
+  {
+    "id": "advance-booking",
+    "q": "How far in advance should I book my move in Thoraipakkam?",
+    "a": "We recommend booking 2 to 4 days in advance, especially for weekend relocations (Friday to Sunday) or month-end shifting slots. However, because our physical hub is right on VGP Avenue, we can also accommodate emergency same-day moves depending on vehicle availability."
+  }
+]

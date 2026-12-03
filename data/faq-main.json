@@ -1,0 +1,104 @@
+{
+  "categories": [
+    {
+      "title": "Insurance, Damage, and Accountability",
+      "items": [
+        {
+          "service": "insurance",
+          "q": "Do you offer insurance for my household goods?",
+          "a": "Yes. Ultra Pro provides basic assurance and covers small handling damages as part of your standard quote. Optional comprehensive transit insurance arranged upon request is available as an add-on for intercity or high-value moves."
+        },
+        {
+          "service": "accountability",
+          "q": "What is your accountability if an item is damaged?",
+          "a": "We take full ownership. In the rare event of small damage caused by our handling, we assist promptly with repair or facilitate your optional transit insurance claim without delay."
+        },
+        {
+          "service": "advance",
+          "q": "How much advance payment is required?",
+          "a": "We keep advance terms transparent. A small token advance is collected at the time of booking with a formal service order confirmation receipt, and the balance is payable upon loading or unloading as agreed."
+        }
+      ]
+    },
+    {
+      "title": "Process, Packing Standards, and Timelines",
+      "items": [
+        {
+          "service": "quote",
+          "q": "How do I get an accurate moving quote?",
+          "a": "You can try our instant moving cost calculator first with no phone number required, or tap Get Quote to share basic details. Our team calls during working hours ({{facts.hours_display}}) for a quick video or on-site survey."
+        },
+        {
+          "service": "notice",
+          "q": "How many days' notice should I give for booking?",
+          "a": "We recommend booking 3–5 days in advance for local moves and 5 days for intercity relocations to reserve your preferred slot and crew. When available, we also accommodate next-day or urgent local requests."
+        },
+        {
+          "service": "materials",
+          "q": "Will you provide the packing materials?",
+          "a": "Yes. We bring {{facts.packing_house}}, so you do not need to buy separate boxes or rolls."
+        },
+        {
+          "service": "safety",
+          "q": "How do you protect furniture and fragile items during transit?",
+          "a": "We use {{facts.packing_house}} for furniture, appliances, and crockery so items remain cushioned and protected against scratches and dust throughout handling and transit."
+        },
+        {
+          "service": "vehicles",
+          "q": "Do you provide bike and car transport services?",
+          "a": "Yes. We provide door-to-door two-wheeler transport from Chennai across Tamil Nadu and pan-India routes, as well as coordinated four-wheeler transport upon request."
+        },
+        {
+          "service": "unpacking",
+          "q": "Do you offer unpacking and rearranging services as well?",
+          "a": "Yes. Our crew helps unload and place heavy furniture and cartons in their designated rooms at your destination as per your instructions."
+        },
+        {
+          "service": "reschedule",
+          "q": "What if my moving date changes after booking?",
+          "a": "We understand schedules can shift. Inform us at least 48 hours before your scheduled move and we will reschedule to the next available slot at no extra charge."
+        },
+        {
+          "service": "restrictions",
+          "q": "What items are not allowed to be packed?",
+          "a": "For safety reasons, we do not transport hazardous materials, fuels, acids, crackers, jewelry, or cash. Please carry personal documents and valuables with you."
+        },
+        {
+          "service": "plants",
+          "q": "Can you move my indoor plants safely?",
+          "a": "While we handle potted plants carefully on local moves using protective placement, live plants remain sensitive to heat and long transit, so we advise carrying small or delicate plants personally when possible."
+        }
+      ]
+    },
+    {
+      "title": "Credibility, Pricing & Routes",
+      "items": [
+        {
+          "service": "omr-movers",
+          "q": "Why choose Ultra Pro Packers and Movers in OMR Thoraipakkam, Chennai?",
+          "a": "Ultra Pro Packers and Movers is an MSME-registered ({{facts.msme}}) and {{facts.member_of}}-member relocation company headquartered in Okkiyam Thoraipakkam (600096), rated {{facts.rating}}★ on Google across {{facts.reviews}} reviews with {{facts.moves}}+ moves completed. Unlike aggregator apps that subcontract labor, Ultra Pro operates with an in-house crew and written locked-in quotes."
+        },
+        {
+          "service": "bhk-cost",
+          "q": "How much does 1 BHK shifting cost in Chennai with locked-in rates?",
+          "a": "Local 1 BHK shifting in Chennai has a full range of {{full:1bhk:0_10}} (0–10 km, typically {{std:1bhk:0_10}} for a regular home) and {{full:1bhk:11_25}} (11–25 km, typically {{std:1bhk:11_25}}) depending on inventory volume, floor access, and add-ons. Check exact estimates on our instant moving cost calculator."
+        },
+        {
+          "service": "bike-transport",
+          "q": "How do you safely transport a bike from Chennai to Bangalore?",
+          "a": "For Chennai-to-Bangalore bike transport (shared load starting at {{bike:scooty:0_400}} Scooty / Gearless (Up to 125cc) / {{bike:bike_150_250:0_400}} Standard Bike (126cc – 250cc) / {{bike:heavy_bike_350:0_400}} Heavy Bike (251cc+)), we drain excess fuel, disconnect the battery, apply {{facts.packing_bike}}, and strap the vehicle securely inside the carrier with pre-loading WhatsApp condition photos."
+        },
+        {
+          "service": "why-ultrapro",
+          "q": "Why choose Ultra Pro over unverified local operators?",
+          "a": "Many budget operators quote an artificially low amount over phone only to add surprise fees for cartons, tape, or stairs on moving day. We provide a clear written quote after a video or on-site survey, bring an in-house trained crew, and lock your confirmed booking price."
+        },
+        {
+          "service": "costs",
+          "q": "Are there any hidden charges like tolls or floor handling?",
+          "a": "Estimated highway tolls are factored into your written quote. Optional add-ons (AC dismantle/fit, geyser re-fit, specialty furniture {{access.big_furniture}}/item, and floor/access conditions) are accounted for upfront in our calculator and written quote."
+        }
+      ]
+    }
+  ]
+}

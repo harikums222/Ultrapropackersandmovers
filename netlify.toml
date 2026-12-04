@@ -122,3 +122,9 @@
   to = "/404.html"
   status = 404
   force = true
+
+# Catch-all fallback for any non-existing URL (serves 404.html without forcing over real files)
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404

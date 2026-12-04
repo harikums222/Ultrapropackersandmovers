@@ -822,7 +822,7 @@ select.form-control {
 /* Override root variables for company branding */
 :root {
   /* --color-brand-primary: #FF6B00;*/
-  --color-brand-primary: #da1616;
+  --color-brand-primary: #c20000;
   --color-brand-primary-hover: #E65A00;
   --color-brand-primary-active: #CC5200;
   --color-brand-secondary: #000000;
@@ -1355,7 +1355,7 @@ body.drawer-open .calc-mobile-sticky {
   left: 0;
   width: 100%;
   height: 100%;
-  background-image: url('images/hero_visual_india.png');
+  background-image: url('images/hero_visual_india.webp');
   background-size: cover;
   background-position: center;
   z-index: 1;

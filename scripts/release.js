@@ -46,6 +46,8 @@ const uploadFiles = [
     'data/faq-thoraipakkam.json',
     'schema/organization.json',
     'partials/header.html',
+    'images/hero_visual_india.webp',
+    'images/logo/Company_logo_88.webp',
     'images/og/homepage-chennai-movers.jpg',
     'images/og/cost-calculator-chennai.jpg',
     'scripts/build.js',

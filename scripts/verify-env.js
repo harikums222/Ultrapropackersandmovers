@@ -57,6 +57,11 @@ for (const bp of requiredBlockedPaths) {
     const re = new RegExp(`\\[\\[redirects\\]\\][\\s\\S]*?from\\s*=\\s*"${escaped}"[\\s\\S]*?status\\s*=\\s*404[\\s\\S]*?force\\s*=\\s*true`, 'm');
     assert(re.test(netlifyTomlText), `T2.2 netlify.toml blocks ${bp} with 404 force=true`);
 }
+assert(
+    /\[\[redirects\]\][\s\S]*?from\s*=\s*"\/\*"[\s\S]*?to\s*=\s*"\/404\.html"[\s\S]*?status\s*=\s*404/m.test(netlifyTomlText) &&
+    !/\[\[redirects\]\]\s*\r?\n\s*from\s*=\s*"\/\*"[\s\S]*?force\s*=\s*true/m.test(netlifyTomlText),
+    'T2.2 netlify.toml has non-forced /* -> /404.html (404) catch-all for missing pages'
+);
 for (const file of PUBLIC_PAGES) {
     const html = fs.readFileSync(path.join(ROOT, file), 'utf8');
     const badRefs = [

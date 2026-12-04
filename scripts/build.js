@@ -385,11 +385,11 @@ function renderCalcQuickAnswer() {
                 <p>
                     For a regular ground-floor home with direct gate access, local Chennai house shifting (0–10 km) typically costs ${resolveToken('std:1bhk:0_10')} for a 1 BHK, ${resolveToken('std:2bhk:0_10')} for a 2 BHK, and ${resolveToken('std:3bhk:0_10')} for a 3 BHK. Moving across Chennai (11–25 km) typically runs ${resolveToken('std:1bhk:11_25')} for 1 BHK and ${resolveToken('std:2bhk:11_25')} for 2 BHK.
                 </p>
-                <div class="calc-table-title">Typical Chennai house shifting rates for a regular home (ground floor, direct gate access)</div>
+                <div class="calc-table-title">Standard Chennai house shifting rates for a regular home (ground floor, direct gate access)</div>
                 <div class="calc-table-scroll">
                     <div class="table-swipe-hint">Swipe &rarr;</div>
                     <table class="pricing-table pricing-table--sticky-first">
-                        <caption>Typical Chennai house shifting rates for a regular home (ground floor, direct gate access)</caption>
+                        <caption>Standard Chennai house shifting rates for a regular home (ground floor, direct gate access)</caption>
                         <thead>
                             <tr>
                                 <th scope="col">House Size</th>
@@ -436,11 +436,11 @@ function renderHouseTypicalTable(includeFewItems) {
         return `                            <tr><th scope="row">${label}</th>${tds}</tr>`;
     }).join('\n');
 
-    return `<div class="calc-table-title">Table 1: Regular-home typical house shifting range by size and distance (Standard load, ground-to-ground)</div>
+    return `<div class="calc-table-title">Table 1: Regular-home standard Load/things house shifting range by size and distance (ground-to-ground)</div>
                 <div class="calc-table-scroll">
                     <div class="table-swipe-hint">Swipe &rarr;</div>
                     <table class="pricing-table pricing-table--sticky-first pricing-table--wide">
-                        <caption>Table 1: Regular-home typical house shifting range by house size and distance (Standard density, ground-to-ground)</caption>
+                        <caption>Table 1: Regular-home standard Load/things house shifting range by house size and distance (ground-to-ground)</caption>
                         <thead>
                             <tr><th scope="col">Load Size</th>${ths}</tr>
                         </thead>
@@ -880,9 +880,9 @@ function renderPricingTablesBlock() {
                     </div>`).join('\n');
 
     return `                    <div class="pricing-table-container">
-                        <h2 id="typical-rates">Typical House Shifting Rates (Regular Home)</h2>
+                        <h2 id="typical-rates">Standard House Shifting Rates (Regular Home)</h2>
                         <p>
-                            The <strong>Typical</strong> table below shows regular family household volumes (medium load), whereas the <strong>Full Range</strong> table below shows the widest minimum-to-maximum range across compact (light load) and heavily furnished homes.
+                            The <strong>Standard</strong> table below shows regular family household volumes (medium load), whereas the <strong>Full Range</strong> table below shows the widest minimum-to-maximum range across compact (light load) and heavily furnished homes.
                         </p>
                         ${renderHouseTypicalTable(true)}
                         ${srcLine}
@@ -1114,11 +1114,11 @@ function renderThoraipakkamRatesBlock() {
     }).join('\n');
 
     return `                <p class="hero-updated-right" style="color:#475569; margin:0 0 10px;">Rates updated ${resolveToken('meta.last_updated_long')}</p>
-                <div class="calc-table-title">Table 1: Thoraipakkam typical regular-home shifting rates (Standard load, ground-to-ground)</div>
+                <div class="calc-table-title">Table 1: Thoraipakkam standard Load/things regular-home shifting rates (ground-to-ground)</div>
                 <div class="calc-table-scroll">
                     <div class="table-swipe-hint">Swipe &rarr;</div>
                     <table class="pricing-table pricing-table--sticky-first">
-                        <caption>Table 1: Thoraipakkam typical regular-home house shifting rates (Standard load, ground-to-ground)</caption>
+                        <caption>Table 1: Thoraipakkam standard Load/things regular-home house shifting rates (ground-to-ground)</caption>
                         <thead>
                             <tr>
                                 <th scope="col">Load Size</th>
@@ -1168,17 +1168,17 @@ function renderThoraipakkamAreasBlock() {
                                 </tr>`;
     }).join('\n');
 
-    return `                <div class="calc-table-title">Typical regular-home shifting rates from Thoraipakkam to major Chennai localities (ground floor, direct gate access)</div>
+    return `                <div class="calc-table-title">Standard regular-home shifting rates from Thoraipakkam to major Chennai localities (ground floor, direct gate access)</div>
                 <div class="calc-table-scroll">
                     <div class="table-swipe-hint">Swipe &rarr;</div>
                     <table class="pricing-table pricing-table--sticky-first">
-                        <caption>Moving from Thoraipakkam to popular Chennai areas (1 BHK &amp; 2 BHK typical range)</caption>
+                        <caption>Moving from Thoraipakkam to popular Chennai areas (1 BHK &amp; 2 BHK standard range)</caption>
                         <thead>
                             <tr>
                                 <th scope="col">Destination Area</th>
                                 <th scope="col">Approx. Distance Slab</th>
-                                <th scope="col">Typical 1 BHK</th>
-                                <th scope="col">Typical 2 BHK</th>
+                                <th scope="col">Standard 1 BHK</th>
+                                <th scope="col">Standard 2 BHK</th>
                             </tr>
                         </thead>
                         <tbody>

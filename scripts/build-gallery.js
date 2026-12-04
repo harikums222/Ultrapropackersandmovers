@@ -237,9 +237,19 @@ function buildGallery() {
                     </figure>`;
     }
 
-    // Requirement 2: Full gallery to gallery.html, top 4 featured logs to index.html
+    // Requirement 2: Full gallery to gallery.html, 4 diverse featured logs (one per category) to index.html
     const galleryHtmlSegment = images.map((img, idx) => renderCard(img, idx)).join('\n');
-    const indexHtmlSegment = images.slice(0, 4).map((img, idx) => renderCard(img, idx)).join('\n');
+    const featured = [];
+    for (const cat of ['home', 'bike', 'office', 'packing']) {
+        const match = (cat === 'home' && images.find(i => i.name === 'Home-shifiting-Chennai.jpeg'))
+            || images.find(i => i.category === cat && !featured.includes(i));
+        if (match) featured.push(match);
+    }
+    for (const img of images) {
+        if (featured.length >= 4) break;
+        if (!featured.includes(img)) featured.push(img);
+    }
+    const indexHtmlSegment = featured.map((img, idx) => renderCard(img, idx)).join('\n');
 
     // Requirement 3: Single JSON-LD ImageGallery block linked to "@id": "https://ultrapropackers.in/#organization"
     const imageGallerySchema = {

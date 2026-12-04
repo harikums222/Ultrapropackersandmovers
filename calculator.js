@@ -1109,7 +1109,7 @@
         if (result.service === 'house') {
             const lines = [
                 'Source: Website Cost Calculator',
-                'Hi Ultra Pro Packers, I used your Cost Calculator and would like to lock this quote:',
+                'Hi Ultra Pro Packers, I used your Cost Calculator and would like enquiry on this quote:',
                 'Service: House Shifting',
                 'Load Size: ' + getLabel(config.house.loads, result.loadKey) + (result.isShared ? ' (Shared Vehicle -50%)' : ' (Dedicated Vehicle)'),
                 'Load Density: ' + getLabel(config.house.densities, state.density),
@@ -1147,34 +1147,34 @@
         if (result.service !== 'house') {
             const clsLabel = getLabel(config.bike.classes, result.clsKey);
             const distLabel = result.distKey.replace('_', '–') + ' km';
-            const bikeSummary = 'CALC | Est ' + formatINR(result.est) + ' | ' + clsLabel + ' | ' + distLabel + ' | Shared | Ref ' + ref;
-            return bikeSummary.length <= maxLen ? bikeSummary : ('CALC | Est ' + formatINR(result.est) + ' | Bike ' + distLabel + ' | Ref ' + ref);
+            const bikeSummary = 'Estimate: ' + formatINR(result.est) + ' | Bike: ' + clsLabel + ' (' + distLabel + ', Shared) | Ref: ' + ref;
+            return bikeSummary.length <= maxLen ? bikeSummary : ('Estimate: ' + formatINR(result.est) + ' | Bike ' + distLabel + ' | Ref: ' + ref);
         }
 
-        const estPart = 'Est ' + formatINR(result.grandLow) + '\u2013' + formatINR(result.grandHigh);
+        const estPart = 'Estimate: ' + formatINR(result.grandLow) + '\u2013' + formatINR(result.grandHigh);
         const loadBase = getLabel(config.house.loads, result.loadKey).replace(' Only', '').replace(' / Studio', '').replace(' / Villa', '');
-        const densityShort = { light: 'Compact', standard: 'Regular', heavy: 'Heavy' }[state.density] || 'Regular';
+        const densityShort = { light: 'Compact', standard: 'Regular', heavy: 'Fully Furnished' }[state.density] || 'Regular';
         const distPart = result.distKey === '1501_2000' ? '1501–2000+ km' : (result.distKey.replace('_', '–') + ' km');
-        const floorPart = 'P:' + formatFloorShort(state.pickupFloor, state.pickupLift) +
-            ', D:' + formatFloorShort(state.dropFloor, state.dropLift) +
+        const floorPart = 'Pickup: ' + formatFloorShort(state.pickupFloor, state.pickupLift) +
+            ', Drop: ' + formatFloorShort(state.dropFloor, state.dropLift) +
             (result.accessFee > 0 ? ' (Floor/Lift ' + formatINR(result.accessFee) + ')' : '');
 
         const addonBits = [];
-        if (result.acDisQty > 0) addonBits.push('AC dis ' + result.acDisQty);
+        if (result.acDisQty > 0) addonBits.push('AC dismantle ' + result.acDisQty);
         if (result.acFitQty > 0) addonBits.push('AC fit ' + result.acFitQty);
         if (result.geyserQty > 0) addonBits.push('Geyser ' + result.geyserQty);
 
-        const accessPart = state.truckAccess === 'narrow_street' ? 'Narrow' : '';
+        const accessPart = state.truckAccess === 'narrow_street' ? 'Narrow Street (>50m)' : '';
 
         function assemble(includeRoad, includeGeyser, includeDensity) {
-            const parts = ['CALC', estPart];
-            parts.push(loadBase + (includeDensity ? (' ' + densityShort) : '') + (result.isShared ? ' (-50%)' : ''));
+            const parts = [estPart];
+            parts.push(loadBase + (includeDensity ? (' (' + densityShort + ')') : '') + (result.isShared ? ' [Shared -50%]' : ''));
             parts.push(distPart);
             parts.push(floorPart);
             const filteredAddons = includeGeyser ? addonBits : addonBits.filter(function (b) { return b.indexOf('Geyser') !== 0; });
             if (filteredAddons.length) parts.push(filteredAddons.join(', '));
             if (includeRoad && accessPart) parts.push(accessPart);
-            parts.push('Ref ' + ref);
+            parts.push('Ref: ' + ref);
             return parts.join(' | ');
         }
 

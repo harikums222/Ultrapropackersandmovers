@@ -349,6 +349,7 @@ body {
   width: 100%;
 }
 
+html.modal-open,
 body.modal-open {
   overflow: hidden;
 }
@@ -440,6 +441,7 @@ pre code {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   padding: var(--space-8) var(--space-16);
   border-radius: var(--radius-base);
   font-size: var(--font-size-base);
@@ -1291,7 +1293,6 @@ body.drawer-open .calc-mobile-sticky {
 }
 
 @media (max-width: 1279px) {
-  .logo-subtitle,
   .phone-text {
     display: none;
   }
@@ -1310,6 +1311,10 @@ body.drawer-open .calc-mobile-sticky {
   }
   .logo-title {
     font-size: 19px;
+  }
+  .logo-subtitle {
+    font-size: 9.5px;
+    letter-spacing: 0.05em;
   }
   .nav,
   .header-contact {
@@ -2466,6 +2471,8 @@ body.drawer-open .calc-mobile-sticky {
 
 .pricing-actions {
   display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
   gap: var(--space-16);
 }
 
@@ -2955,6 +2962,7 @@ body.drawer-open .calc-mobile-sticky {
   align-items: center;
   justify-content: center;
   padding: var(--space-16);
+  overscroll-behavior: contain;
 }
 
 .modal.active {

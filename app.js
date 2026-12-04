@@ -597,6 +597,7 @@ function openQuoteModal(serviceVal = null) {
         }
 
         modal.classList.add('active');
+        document.documentElement.classList.add('modal-open');
         document.body.classList.add('modal-open');
         // Small delay to allow CSS transition, then focus
         setTimeout(() => {
@@ -610,6 +611,7 @@ function closeQuoteModal() {
     const modal = document.getElementById('quoteModal');
     if (modal) {
         modal.classList.remove('active');
+        document.documentElement.classList.remove('modal-open');
         document.body.classList.remove('modal-open');
     }
 }
@@ -618,6 +620,7 @@ function closeModal(modalId = 'successModal') {
     const modal = document.getElementById(modalId);
     if (modal) {
         modal.classList.remove('active');
+        document.documentElement.classList.remove('modal-open');
         document.body.classList.remove('modal-open');
     }
 }

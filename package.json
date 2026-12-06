@@ -1,0 +1,17 @@
+{
+  "name": "ultrapropackers-website",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Static site, cost calculator, and automated verification suite for Ultra Pro Packers and Movers (https://ultrapropackers.in)",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "build:prod": "node scripts/build-gallery.js && node scripts/build.js --env=production",
+    "build:staging": "node scripts/build-gallery.js && node scripts/build.js --env=staging",
+    "test": "node scripts/test-calc-ui.js",
+    "verify": "node scripts/verify.js && node scripts/test-calc-ui.js",
+    "verify:prod": "node scripts/verify-env.js --env=production",
+    "verify:staging": "node scripts/verify-env.js --env=staging",
+    "release": "node scripts/release.js",
+    "build:gallery": "node scripts/build-gallery.js"
+  }
+}

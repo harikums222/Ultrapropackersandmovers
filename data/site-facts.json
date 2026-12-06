@@ -1,0 +1,67 @@
+{
+  "brand_name": "Ultra Pro Packers and Movers",
+  "short_name": "Ultra Pro",
+  "domain": "https://ultrapropackers.in",
+  "rating": 4.9,
+  "reviews": 108,
+  "moves": 660,
+  "rating_as_of": "2026-12-03",
+  "msme": "TN-02-0405380",
+  "in_house_crew": true,
+  "member_of": "IPTA",
+  "member_of_full": "Indian Packers and Transporters Association (IPTA)",
+  "founder": "K Mariappan",
+  "quotes_count": 600,
+  "founding_date": "2026-05",
+  "phone_primary": "+916382837690",
+  "phone_primary_display": "+91 63828 37690",
+  "whatsapp_number": "916382837690",
+  "phone_secondary": "+918122232287",
+  "phone_secondary_display": "+91 81222 32287",
+  "email": "ultrapropackersandmovers@gmail.com",
+  "address": {
+    "street": "3/605, Mettukuppam, VGP Avenue, Okkiyam Thoraipakkam",
+    "locality": "Chennai",
+    "region": "TN",
+    "region_full": "Tamil Nadu",
+    "postalCode": "600096",
+    "country": "IN"
+  },
+  "geo": {
+    "latitude": 12.9407,
+    "longitude": 80.2319
+  },
+  "hours": {
+    "opens": "07:00",
+    "closes": "21:00",
+    "display": "7 AM – 9 PM",
+    "days": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ]
+  },
+  "gbp_url": "https://maps.app.goo.gl/pDLgCaSi2t2jY8S77",
+  "has_map": "https://maps.app.goo.gl/pDLgCaSi2t2jY8S77",
+  "sameAs": [],
+  "packing": {
+    "house": "3-layer packing materials (carton boxes, bubble wrap, stretch film) plus packing tape",
+    "bike": "3-layer protection (foam sheet, bubble wrap, corrugated roll) sealed with waterproof stretch film"
+  },
+  "insurance": {
+    "summary": "Basic assurance covering handling damages is included, with optional comprehensive transit insurance available as an add-on."
+  },
+  "analytics": {
+    "ga4_measurement_id": "GT-NGJVRWC5",
+    "gads_id": "AW-17847560693",
+    "gads_labels": {
+      "whatsapp_click": "TODO_OWNER",
+      "call_click": "TODO_OWNER",
+      "form_submit": "TODO_OWNER"
+    }
+  }
+}

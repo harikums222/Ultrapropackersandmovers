@@ -1,0 +1,27 @@
+[
+  {
+    "id": "price-faq-1",
+    "q": "What does 'Starting Rate' in Chennai shifting mean?",
+    "a": "Starting rates (from {{full:few_items:0_10}} lower bound for Few Items and {{full:1rk:0_10}} lower bound for 1 RK, or {{full:1bhk:0_10}} for 1 BHK) reflect a 0–10 km ground-floor move with direct gate access and compact household load. Your final written quote depends on inventory volume, floors, distance, and add-ons."
+  },
+  {
+    "id": "price-faq-2",
+    "q": "How much does 1 BHK and 2 BHK shifting cost in Chennai?",
+    "a": "For regular ground-floor homes, 1 BHK shifting locally (0–10 km) typically costs {{std:1bhk:0_10}} and cross-city (11–25 km) costs {{std:1bhk:11_25}}. A regular 2 BHK locally (0–10 km) typically costs {{std:2bhk:0_10}} and cross-city (11–25 km) costs {{std:2bhk:11_25}}. Use our cost calculator to include floors, lift access, and AC services."
+  },
+  {
+    "id": "price-faq-3",
+    "q": "Do floor level and lift availability change the quote?",
+    "a": "Yes. Floor height and whether a working service lift is available are factored into your estimate. Select your pickup/drop floor and lift status in our cost calculator above for an instant estimate, and we confirm final access details on survey."
+  },
+  {
+    "id": "price-faq-4",
+    "q": "What are the AC dismantle and re-fitting charges?",
+    "a": "AC dismantle only is {{ac_dis:1}} (1 unit), {{ac_dis:2}} (2 units), {{ac_dis:3}} (3 units), and +{{ac_dis:extra}} per extra unit from the 4th unit. AC dismantle + re-fitting is {{ac_fit:1}} for 1 unit or {{ac_fit:2_each}} per unit for 2+ units. Geyser re-fitting is {{geyser}} per unit when booked with AC dismantle + re-fitting."
+  },
+  {
+    "id": "price-faq-5",
+    "q": "Does Ultra Pro lock the price after confirmation?",
+    "a": "Yes. After a quick video call or on-site survey we issue a written quote, and once you confirm your booking we do not change the price unless actual inventory or access conditions (such as long carries or non-fitting lifts) differ significantly from the survey."
+  }
+]

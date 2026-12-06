@@ -1,0 +1,110 @@
+{
+  "@organization_template": {
+    "@type": "MovingCompany",
+    "@id": "{{domain}}/#organization",
+    "name": "{{brand_name}}",
+    "alternateName": [
+      "Ultra Pro Packers",
+      "Ultra Pro Packers & Movers Chennai"
+    ],
+    "url": "{{domain}}/",
+    "logo": "{{domain}}/images/logo/Company_logo.png",
+    "image": "{{domain}}/images/logo/Company_logo.png",
+    "description": "MSME-registered ({{msme}}) and IPTA-member packers and movers headquartered in Okkiyam Thoraipakkam, OMR Chennai (600096), providing house shifting, bike transport, office relocation, and packing services with an in-house crew and written locked-in quotes.",
+    "telephone": "{{phone_primary}}",
+    "email": "{{email}}",
+    "priceRange": "{{priceRange}}",
+    "currenciesAccepted": "INR",
+    "paymentAccepted": "UPI, Bank Transfer, Cash, Credit Card",
+    "foundingDate": "{{founding_date}}",
+    "hasMap": "{{has_map}}",
+    "sameAs": "{{sameAs}}",
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "name": "MSME Udyam Registration",
+        "value": "{{msme}}"
+      }
+    ],
+    "memberOf": {
+      "@type": "Organization",
+      "name": "{{member_of_full}}"
+    },
+    "founder": {
+      "@type": "Person",
+      "name": "{{founder}}",
+      "jobTitle": "Founder & Managing Director"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "{{address.street}}",
+      "addressLocality": "{{address.locality}}",
+      "addressRegion": "{{address.region}}",
+      "postalCode": "{{address.postalCode}}",
+      "addressCountry": "{{address.country}}"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 12.9407,
+      "longitude": 80.2319
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "{{hours.days}}",
+        "opens": "{{hours.opens}}",
+        "closes": "{{hours.closes}}"
+      }
+    ],
+    "areaServed": [
+      {
+        "@type": "GeoCircle",
+        "geoMidpoint": {
+          "@type": "GeoCoordinates",
+          "latitude": 12.9407,
+          "longitude": 80.2319
+        },
+        "geoRadius": "45000"
+      },
+      {
+        "@type": "City",
+        "name": "Chennai",
+        "sameAs": "https://www.wikidata.org/wiki/Q1352"
+      },
+      {
+        "@type": "Place",
+        "name": "Okkiyam Thoraipakkam, OMR, Chennai 600096"
+      },
+      {
+        "@type": "Place",
+        "name": "Perungudi, OMR, Chennai 600096"
+      },
+      {
+        "@type": "Place",
+        "name": "Sholinganallur, OMR, Chennai 600119"
+      },
+      {
+        "@type": "State",
+        "name": "Tamil Nadu",
+        "sameAs": "https://www.wikidata.org/wiki/Q1445"
+      }
+    ],
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "{{rating}}",
+      "reviewCount": "{{reviews}}",
+      "bestRating": "5",
+      "worstRating": "1"
+    }
+  },
+  "@website_template": {
+    "@type": "WebSite",
+    "@id": "{{domain}}/#website",
+    "name": "{{brand_name}}",
+    "url": "{{domain}}/",
+    "inLanguage": "en-IN",
+    "publisher": {
+      "@id": "{{domain}}/#organization"
+    }
+  }
+}

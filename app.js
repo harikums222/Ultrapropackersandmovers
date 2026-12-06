@@ -14,6 +14,7 @@ document.addEventListener('DOMContentLoaded', function () {
     initializeServicesTabs();
     initializeLocalitySearch();
     initializeFaqSearch();
+    initializeGalleryFilters();
 
     // 3. Authority & Tracking
     initializeEventTracking();
@@ -21,24 +22,110 @@ document.addEventListener('DOMContentLoaded', function () {
 
 // Navigation functionality
 function initializeNavigation() {
-    const navLinks = document.querySelectorAll('.nav-link, .footer-links .nav-link');
+    const navLinks = document.querySelectorAll('.nav-link, .nav-dropdown-link, .mobile-drawer-link, .footer-links .nav-link');
+    const pathName = window.location.pathname.split('/').pop() || 'index.html';
 
     navLinks.forEach(link => {
         link.addEventListener('click', function (e) {
-            const href = this.getAttribute('href');
-
-            if (href.startsWith('#') || href.includes(window.location.pathname.split('/').pop() + '#')) {
-                const hash = href.includes('#') ? href.substring(href.indexOf('#')) : href;
+            const href = this.getAttribute('href') || '';
+            if (href.startsWith('#') || (href.includes('#') && href.startsWith(pathName + '#'))) {
+                const hash = href.substring(href.indexOf('#'));
                 const targetSection = document.querySelector(hash);
-
                 if (targetSection) {
                     e.preventDefault();
-                    smoothScrollTo(targetSection);
                     closeMobileMenu();
+                    closeMoreMenu();
+                    smoothScrollTo(targetSection);
+                    return;
                 }
+            }
+            if (this.classList.contains('mobile-drawer-link')) {
+                closeMobileMenu();
             }
         });
     });
+
+    // More dropdown behaviour (G6.7)
+    const moreItem = document.querySelector('.nav-more-item');
+    const moreBtn = document.getElementById('navMoreBtn');
+    const moreMenu = document.getElementById('navMoreMenu');
+    if (moreItem && moreBtn && moreMenu) {
+        moreBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const isOpen = moreBtn.getAttribute('aria-expanded') === 'true';
+            if (isOpen) closeMoreMenu();
+            else openMoreMenu();
+        });
+
+        moreBtn.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') {
+                if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    openMoreMenu();
+                    const first = moreMenu.querySelector('a');
+                    if (first) first.focus();
+                }
+            } else if (e.key === 'Escape') {
+                closeMoreMenu();
+                moreBtn.focus();
+            }
+        });
+
+        const dropLinks = Array.from(moreMenu.querySelectorAll('a'));
+        dropLinks.forEach((lnk, idx) => {
+            lnk.addEventListener('keydown', function (e) {
+                if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    dropLinks[(idx + 1) % dropLinks.length].focus();
+                } else if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    dropLinks[(idx - 1 + dropLinks.length) % dropLinks.length].focus();
+                } else if (e.key === 'Escape') {
+                    e.preventDefault();
+                    closeMoreMenu();
+                    moreBtn.focus();
+                }
+            });
+        });
+
+        moreItem.addEventListener('mouseenter', function () {
+            if (window.innerWidth >= 1024) openMoreMenu();
+        });
+        moreItem.addEventListener('mouseleave', function () {
+            if (window.innerWidth >= 1024) closeMoreMenu();
+        });
+        moreItem.addEventListener('focusout', function (e) {
+            if (!moreItem.contains(e.relatedTarget)) {
+                closeMoreMenu();
+            }
+        });
+        document.addEventListener('click', function (e) {
+            if (!moreItem.contains(e.target)) {
+                closeMoreMenu();
+            }
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeMoreMenu();
+        });
+    }
+}
+
+function openMoreMenu() {
+    const moreBtn = document.getElementById('navMoreBtn');
+    const moreMenu = document.getElementById('navMoreMenu');
+    if (moreBtn && moreMenu) {
+        moreMenu.hidden = false;
+        moreBtn.setAttribute('aria-expanded', 'true');
+    }
+}
+
+function closeMoreMenu() {
+    const moreBtn = document.getElementById('navMoreBtn');
+    const moreMenu = document.getElementById('navMoreMenu');
+    if (moreBtn && moreMenu) {
+        moreMenu.hidden = true;
+        moreBtn.setAttribute('aria-expanded', 'false');
+    }
 }
 
 // Smooth scrolling functionality
@@ -74,13 +161,14 @@ function scrollToContact() {
 
 // Update active navigation link based on scroll position - Re-implemented with IntersectionObserver for efficiency
 function initializeNavigationObserver() {
-    const navLinks = document.querySelectorAll('.nav-link');
+    if (!document.body.classList.contains('home-page')) return;
+    const navLinks = document.querySelectorAll('.nav-link, .nav-dropdown-link');
     const sections = document.querySelectorAll('section[id]');
 
     if (!sections.length || !navLinks.length) return;
 
     const options = {
-        rootMargin: '-20% 0px -70% 0px', // Trigger when section is in top-ish part of viewport
+        rootMargin: '-20% 0px -70% 0px',
         threshold: 0
     };
 
@@ -89,9 +177,9 @@ function initializeNavigationObserver() {
             if (entry.isIntersecting) {
                 const id = entry.target.getAttribute('id');
                 navLinks.forEach(link => {
-                    link.classList.remove('active');
-                    if (link.getAttribute('href') === `#${id}` || link.getAttribute('href').endsWith(`#${id}`)) {
-                        link.classList.add('active');
+                    const href = link.getAttribute('href') || '';
+                    if (href.includes('#')) {
+                        link.classList.toggle('active', href === `#${id}` || href.endsWith(`#${id}`));
                     }
                 });
             }
@@ -101,47 +189,109 @@ function initializeNavigationObserver() {
     sections.forEach(section => observer.observe(section));
 }
 
-// Mobile menu functionality
+// Mobile menu drawer functionality (G6.8 - G6.11)
+let lastFocusedBeforeDrawer = null;
+
 function initializeMobileMenu() {
-    const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
-    const nav = document.querySelector('.nav');
+    const toggleBtn = document.getElementById('mobileMenuToggle');
+    const drawer = document.getElementById('mobileNavDrawer');
+    const overlay = document.getElementById('mobileNavOverlay');
+    const closeBtn = document.getElementById('mobileDrawerClose');
+    const drawerQuoteBtn = document.getElementById('mobileDrawerQuoteBtn');
 
-    if (mobileMenuToggle && nav) {
-        // Close mobile menu when clicking outside
-        document.addEventListener('click', function (e) {
-            if (!nav.contains(e.target) && !mobileMenuToggle.contains(e.target)) {
+    if (toggleBtn && drawer) {
+        toggleBtn.addEventListener('click', function () {
+            toggleMobileMenu();
+        });
+        if (closeBtn) {
+            closeBtn.addEventListener('click', closeMobileMenu);
+        }
+        if (overlay) {
+            overlay.addEventListener('click', closeMobileMenu);
+        }
+        if (drawerQuoteBtn) {
+            drawerQuoteBtn.addEventListener('click', function () {
                 closeMobileMenu();
+                if (typeof window.openQuoteModal === 'function') {
+                    window.openQuoteModal();
+                }
+            });
+        }
+
+        document.addEventListener('keydown', function (e) {
+            if (!document.body.classList.contains('drawer-open')) return;
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                closeMobileMenu();
+                return;
+            }
+            if (e.key === 'Tab') {
+                const focusables = drawer.querySelectorAll('a[href], button:not([disabled])');
+                if (!focusables.length) return;
+                const first = focusables[0];
+                const last = focusables[focusables.length - 1];
+                if (e.shiftKey && document.activeElement === first) {
+                    e.preventDefault();
+                    last.focus();
+                } else if (!e.shiftKey && document.activeElement === last) {
+                    e.preventDefault();
+                    first.focus();
+                }
             }
         });
 
-        // Close mobile menu on window resize
         window.addEventListener('resize', function () {
-            if (window.innerWidth > 768) {
+            if (window.innerWidth > 1023) {
                 closeMobileMenu();
             }
         });
     }
 }
 
-// Toggle mobile menu
 function toggleMobileMenu() {
-    const nav = document.querySelector('.nav');
-    const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
-
-    if (nav && mobileMenuToggle) {
-        nav.classList.toggle('mobile-open');
-        mobileMenuToggle.classList.toggle('active');
+    const isOpen = document.body.classList.contains('drawer-open');
+    if (isOpen) {
+        closeMobileMenu();
+    } else {
+        openMobileMenu();
     }
 }
 
-// Close mobile menu
-function closeMobileMenu() {
-    const nav = document.querySelector('.nav');
-    const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+function openMobileMenu() {
+    const toggleBtn = document.getElementById('mobileMenuToggle');
+    const drawer = document.getElementById('mobileNavDrawer');
+    const overlay = document.getElementById('mobileNavOverlay');
+    if (!drawer || !toggleBtn) return;
 
-    if (nav && mobileMenuToggle) {
-        nav.classList.remove('mobile-open');
-        mobileMenuToggle.classList.remove('active');
+    lastFocusedBeforeDrawer = document.activeElement;
+    drawer.hidden = false;
+    if (overlay) overlay.hidden = false;
+    document.body.classList.add('drawer-open');
+    toggleBtn.classList.add('active');
+    toggleBtn.setAttribute('aria-expanded', 'true');
+    requestAnimationFrame(() => {
+        drawer.classList.add('is-open');
+        const firstLink = drawer.querySelector('.mobile-drawer-link, button');
+        if (firstLink) firstLink.focus();
+    });
+}
+
+function closeMobileMenu() {
+    const toggleBtn = document.getElementById('mobileMenuToggle');
+    const drawer = document.getElementById('mobileNavDrawer');
+    const overlay = document.getElementById('mobileNavOverlay');
+    if (!drawer || !toggleBtn) return;
+    if (!document.body.classList.contains('drawer-open') && drawer.hidden) return;
+
+    drawer.classList.remove('is-open');
+    document.body.classList.remove('drawer-open');
+    toggleBtn.classList.remove('active');
+    toggleBtn.setAttribute('aria-expanded', 'false');
+    drawer.hidden = true;
+    if (overlay) overlay.hidden = true;
+    if (lastFocusedBeforeDrawer && typeof lastFocusedBeforeDrawer.focus === 'function') {
+        lastFocusedBeforeDrawer.focus();
+        lastFocusedBeforeDrawer = null;
     }
 }
 
@@ -341,45 +491,36 @@ function showFormLoading(form) {
 }
 
 // Show form success state
-function showFormSuccess(form) {
+function showFormSuccess(form, formValues = {}) {
     const submitButton = form.querySelector('button[type="submit"]');
     if (submitButton) {
         submitButton.disabled = false;
         submitButton.innerHTML = 'Send Quote Request';
     }
 
-    // Clear form
+    // 1. Fire GA4 standard lead generation event
+    if (typeof gtag === 'function') {
+        gtag('event', 'generate_lead', {
+            'event_category': 'Leads',
+            'event_label': 'Quote Form Submission',
+            'service': formValues.service || 'unknown',
+            'form_id': form.id || 'quoteForm',
+            'value': 1.0,
+            'currency': 'INR'
+        });
+        console.log('Lead conversion tracked in GA4 successfully');
+    }
+
+    // 2. Clear form
     form.reset();
 
-    // Close quote modal if open
+    // 3. Close quote modal if open
     closeQuoteModal();
 
-    // Show success modal
-    const modal = document.getElementById('successModal');
-    if (modal) {
-        updateDynamicModalText(); // Update message based on time
-        modal.classList.add('active');
-    }
-
-    // Google Ads & GA4 Tracking
-    if (typeof gtag === 'function') {
-        // 1. Google Ads Lead Conversion (Change YOUR_LABEL to yours later)
-        gtag('event', 'conversion', {
-            'send_to': 'AW-17847560693/Quote_Submission',
-            'value': 1.0,
-            'currency': 'INR'
-        });
-
-        // 2. GA4 standard lead event
-        gtag('event', 'generate_lead', {
-            'event_category': 'Engagement',
-            'event_label': 'Quote Form Submission',
-            'value': 1.0,
-            'currency': 'INR'
-        });
-
-        console.log('Lead conversion tracked successfully');
-    }
+    // 4. Redirect to Dedicated Thank You Page
+    setTimeout(() => {
+        window.location.href = 'thank-you.html';
+    }, 250);
 }
 
 function resetFormSubmitButton(form) {
@@ -402,7 +543,7 @@ async function submitToAPI(data, form) {
         });
 
         if (response.ok) {
-            showFormSuccess(form);
+            showFormSuccess(form, data);
         } else {
             console.error('Submission failed with status:', response.status);
             // TR0UBLESH00TING: Uncomment line below to see detailed server error
@@ -427,11 +568,11 @@ function updateDynamicModalText() {
     const now = new Date();
     const hour = now.getHours();
 
-    // Check if current time is between 9 PM (21) and 6 AM (6)
-    const isOffHours = hour >= 21 || hour < 6;
+    // Check if current time is between 9 PM (21) and 7 AM (7)
+    const isOffHours = hour >= 21 || hour < 7;
 
     if (isOffHours) {
-        const offHoursMsg = "Note: Enqueries sent between 9 PM – 6 AM, Our team will reach you as soon as our office opens.";
+        const offHoursMsg = "Note: Call & quote hours are 7 AM – 9 PM. Our team will reach out as soon as we open at 7 AM.";
         if (quoteMsgEl) quoteMsgEl.textContent = `Fill in the details below. ${offHoursMsg}`;
         if (successMsgEl) successMsgEl.textContent = `Your quote request has been received successfully. ${offHoursMsg}`;
     } else {
@@ -442,11 +583,21 @@ function updateDynamicModalText() {
 }
 
 // Modal functions
-function openQuoteModal() {
+function openQuoteModal(serviceVal = null) {
     const modal = document.getElementById('quoteModal');
     if (modal) {
         updateDynamicModalText(); // Update message based on time
+        
+        // Auto-select service in dropdown if specified
+        if (serviceVal) {
+            const serviceSelect = document.getElementById('modal-service');
+            if (serviceSelect) {
+                serviceSelect.value = serviceVal;
+            }
+        }
+
         modal.classList.add('active');
+        document.documentElement.classList.add('modal-open');
         document.body.classList.add('modal-open');
         // Small delay to allow CSS transition, then focus
         setTimeout(() => {
@@ -460,6 +611,7 @@ function closeQuoteModal() {
     const modal = document.getElementById('quoteModal');
     if (modal) {
         modal.classList.remove('active');
+        document.documentElement.classList.remove('modal-open');
         document.body.classList.remove('modal-open');
     }
 }
@@ -468,6 +620,7 @@ function closeModal(modalId = 'successModal') {
     const modal = document.getElementById(modalId);
     if (modal) {
         modal.classList.remove('active');
+        document.documentElement.classList.remove('modal-open');
         document.body.classList.remove('modal-open');
     }
 }
@@ -602,24 +755,70 @@ function initializeServiceCardTilt() {
     });
 }
 
-// Consolidated Event Tracking
+// Consolidated Event Tracking for GA4
 function initializeEventTracking() {
     document.addEventListener('click', (e) => {
         const link = e.target.closest('a');
         const button = e.target.closest('button');
 
-        // 1. Link Tracking (Phone, Email, WhatsApp)
+        // 1. Link Tracking (Phone, WhatsApp, Email, Pricing, Gallery)
         if (link) {
             const href = link.getAttribute('href') || '';
-            let type = '';
 
-            if (href.startsWith('tel:')) type = 'phone';
-            else if (href.startsWith('mailto:')) type = 'email';
-            else if (href.includes('wa.me') || href.includes('whatsapp.com')) type = 'whatsapp';
+            // A. Phone Link Click (Direct Call Lead)
+            if (href.startsWith('tel:')) {
+                let location = 'content';
+                if (link.closest('.hero')) location = 'hero_cta';
+                else if (link.closest('.header')) location = 'header_phone';
+                else if (link.closest('.sticky-cta')) location = 'mobile_sticky_bar';
+                else if (link.closest('.contact')) location = 'contact_section';
+                else if (link.closest('.footer')) location = 'footer_phone';
 
-            if (type) {
-                console.log(`${type} link clicked:`, href);
-                trackEvent(`${type}_click`, { 'event_label': type });
+                trackGA4Event('phone_click', {
+                    'event_category': 'Contact',
+                    'event_label': href.replace('tel:', ''),
+                    'location': location
+                });
+            }
+            // B. WhatsApp Link Click (Chat Lead)
+            else if (href.includes('wa.me') || href.includes('whatsapp.com')) {
+                let location = 'content';
+                if (link.closest('.sticky-cta')) location = 'mobile_sticky_bar';
+                else if (link.classList.contains('whatsapp-float')) location = 'desktop_floating';
+
+                trackGA4Event('whatsapp_click', {
+                    'event_category': 'Contact',
+                    'event_label': 'WhatsApp Chat',
+                    'location': location
+                });
+            }
+            // C. Email Link Click
+            else if (href.startsWith('mailto:')) {
+                trackGA4Event('email_click', {
+                    'event_category': 'Contact',
+                    'event_label': href.replace('mailto:', '')
+                });
+            }
+            // D. View Detailed Pricing Plan Click
+            else if (href.includes('pricing.html') || link.closest('.pricing-cta-wrap')) {
+                const isPreview = link.closest('.pricing-preview') || link.closest('.pricing-cta-wrap');
+                trackGA4Event('view_pricing', {
+                    'event_category': 'Engagement',
+                    'event_label': 'View Detailed Pricing Plans',
+                    'location': isPreview ? 'homepage_preview' : 'navigation'
+                });
+            }
+            // E. View More of Our Work (Gallery Click)
+            else if (href.includes('gallery.html') || link.id === 'thankYouGalleryBtn' || link.closest('.gallery-actions')) {
+                let loc = 'navigation';
+                if (link.id === 'thankYouGalleryBtn') loc = 'thank_you_page';
+                else if (link.closest('.gallery-actions')) loc = 'homepage_preview';
+
+                trackGA4Event('view_gallery', {
+                    'event_category': 'Engagement',
+                    'event_label': 'View More Works',
+                    'location': loc
+                });
             }
         }
 
@@ -627,35 +826,36 @@ function initializeEventTracking() {
         if (button) {
             const isQuoteBtn = button.classList.contains('quote-btn') ||
                 button.classList.contains('hero-cta') ||
-                button.classList.contains('service-quote-btn');
+                button.classList.contains('service-quote-btn') ||
+                button.classList.contains('mobile-quote-card-btn') ||
+                button.classList.contains('mobile-contact-quote-btn');
 
-            if (isQuoteBtn) {
-                console.log('Quote button clicked');
-                trackEvent('quote_button_click', { 'event_label': button.textContent.trim() });
+            if (isQuoteBtn && !button.type?.includes('submit')) {
+                let loc = 'service_card';
+                if (button.classList.contains('hero-cta')) loc = 'hero';
+                else if (button.classList.contains('quote-btn')) loc = 'header';
+                else if (button.classList.contains('mobile-contact-quote-btn') || button.classList.contains('mobile-quote-card-btn')) loc = 'mobile_contact_section';
+
+                trackGA4Event('quote_button_click', {
+                    'event_category': 'Engagement',
+                    'event_label': button.textContent.trim(),
+                    'location': loc
+                });
             }
         }
     });
 }
 
-// Helper to fire both GA4 and Ads events
-function trackEvent(name, params = {}) {
+// Clean GA4 Event Tracking Helper (Option A: GA4 Key Events linked to Google Ads)
+function trackGA4Event(name, params = {}) {
     if (typeof gtag !== 'function') return;
-
-    // GA4 Event
-    gtag('event', name, {
-        'event_category': 'Engagement',
-        ...params
-    });
-
-    // Ads Conversion (Optional secondary)
-    gtag('event', 'conversion', {
-        'send_to': `AW-17847560693/${name}`,
-        'value': 1.0,
-        'currency': 'INR'
-    });
+    gtag('event', name, params);
+    console.log(`[GA4 Event] ${name}:`, params);
 }
 
 // Removed: Now handled by unified reveal observer
+
+let activeAccordionTimeout = null;
 
 function initializeServicesTabs() {
     const serviceGroups = document.querySelectorAll('.service-group');
@@ -665,24 +865,38 @@ function initializeServicesTabs() {
         const trigger = group.querySelector('.service-trigger');
         if (!trigger) return;
 
-        trigger.addEventListener('click', () => {
+        trigger.addEventListener('click', (e) => {
             const isMobile = window.innerWidth <= 768;
-            const isActive = group.classList.contains('active');
+            const isAlreadyActive = group.classList.contains('active');
 
-            if (isMobile) {
-                if (isActive) {
-                    // Collapse if already active on mobile
-                    group.classList.remove('active');
-                } else {
-                    group.classList.add('active');
-                }
-            } else {
-                // Desktop: Ensure only one tab is active at a time
-                if (!isActive) {
-                    serviceGroups.forEach(g => g.classList.remove('active'));
-                    group.classList.add('active');
-                }
+            if (isAlreadyActive) {
+                // If user clicks currently open service, toggle it closed
+                group.classList.remove('active');
+                return;
             }
+
+            if (!isMobile) {
+                // Desktop: clean single-active tab switch
+                serviceGroups.forEach(g => g.classList.remove('active'));
+                group.classList.add('active');
+                return;
+            }
+
+            // Mobile Accordion: Simply open the clicked item and scroll to viewport (don't close previous item)
+            // 1. Open the tapped item
+            group.classList.add('active');
+
+            // 2. Smoothly scroll directly to the tapped item
+            requestAnimationFrame(() => {
+                const headerOffset = 80;
+                const rect = group.getBoundingClientRect();
+                const targetTop = window.pageYOffset + rect.top - headerOffset;
+
+                window.scrollTo({
+                    top: Math.max(0, targetTop),
+                    behavior: 'smooth'
+                });
+            });
         });
     });
 }
@@ -718,6 +932,30 @@ function closeLightbox() {
         modal.classList.remove('active');
         document.body.classList.remove('modal-open');
     }
+}
+
+// Gallery Category Filter Functionality
+function initializeGalleryFilters() {
+    const filterBtns = document.querySelectorAll('.gallery-filter-btn');
+    const items = document.querySelectorAll('.gallery-page-grid .gallery-item');
+    if (!filterBtns.length || !items.length) return;
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', function () {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            const filter = this.getAttribute('data-filter');
+
+            items.forEach(item => {
+                const itemCat = item.getAttribute('data-category');
+                if (filter === 'all' || itemCat === filter || (filter === 'home' && (itemCat === 'packing' || itemCat === 'custom'))) {
+                    item.style.display = '';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    });
 }
 
 // Locality Search functionality (SEO safe)

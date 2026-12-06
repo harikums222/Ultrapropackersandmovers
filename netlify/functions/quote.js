@@ -44,7 +44,17 @@ exports.handler = async (event, context) => {
 
     try {
         const body = JSON.parse(event.body);
-        const { name, phone, email, service, moving_date, moving_from, moving_to, additional_info, message } = body;
+        const { name, phone, email, service, moving_date, moving_from, moving_to, additional_info, message, website_hp_field } = body;
+
+        // Anti-Spam Honeypot check (hidden field filled only by bots)
+        if (website_hp_field && website_hp_field.trim() !== '') {
+            console.warn('Spam submission detected and blocked by honeypot.');
+            return {
+                statusCode: 200,
+                headers,
+                body: JSON.stringify({ success: true, filtered: true })
+            };
+        }
 
         if (!name || !phone || !service || !moving_date || !moving_from || !moving_to) {
             return {
